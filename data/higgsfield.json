@@ -3,7 +3,7 @@
   "tool": "Higgsfield",
   "slug": "higgsfield-pricing",
   "source_url": "https://higgsfield.ai/pricing",
-  "checked": "2026-11-28",
+  "checked": "2026-12-01",
   "affiliate_url": "https://higgsfield.ai?fpr=aistackprices",
   "unit_label": "Credits",
   "lede": "Every Higgsfield plan for AI video and images, how many credits each one gives you, and the cheapest plan for what you generate each month.",
@@ -45,7 +45,7 @@
     {
       "name": "Plus",
       "monthly": 59,
-      "annual_per_month": 59,
+      "annual_per_month": 45,
       "popular": true,
       "rows": [
         ["Credits", "1,200/mo"],
@@ -62,7 +62,7 @@
     {
       "name": "Ultra",
       "monthly": 129,
-      "annual_per_month": 129,
+      "annual_per_month": 90,
       "rows": [
         ["Credits", "3,000/mo, up to 9,000"],
         ["Commercial use", "Yes"]
@@ -79,24 +79,24 @@
   "tiers": [
     {"name": "Free, no monthly credits", "monthly": 0, "annual_per_month": 0, "credits": 0},
     {"name": "Starter, 270 credits", "monthly": 19, "annual_per_month": 19, "credits": 270},
-    {"name": "Plus, 1,200 credits", "monthly": 59, "annual_per_month": 59, "credits": 1200},
-    {"name": "Ultra, 3,000 credits", "monthly": 129, "annual_per_month": 129, "credits": 3000},
-    {"name": "Ultra, 6,000 credits", "monthly": 250, "annual_per_month": 258, "credits": 6000},
-    {"name": "Ultra, 9,000 credits", "monthly": 375, "annual_per_month": 387, "credits": 9000}
+    {"name": "Plus, 1,200 credits", "monthly": 59, "annual_per_month": 45, "credits": 1200},
+    {"name": "Ultra, 3,000 credits", "monthly": 129, "annual_per_month": 90, "credits": 3000},
+    {"name": "Ultra, 6,000 credits", "monthly": 250, "annual_per_month": 162, "credits": 6000},
+    {"name": "Ultra, 9,000 credits", "monthly": 375, "annual_per_month": 220, "credits": 9000}
   ],
-  "after_plans": "Yearly prices in the table are the regular prices Higgsfield shows crossed out on its yearly plans. Higgsfield is running a time-limited sale with lower yearly and first-month prices; the offer prices change almost every day, so check Higgsfield's page for today's offer. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams are priced per seat: Team from $79 and Scale from $215 per seat a month, with Enterprise on request.",
+  "after_plans": "Yearly billing saves 24% on Plus and 30% to 43% on Ultra. On monthly billing the first month of Ultra is $220 with 6,000 credits or $310 with 9,000, then the regular price in the table. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams are priced per seat: Team from $79 and Scale from $215 per seat a month, with Enterprise on request.",
   "compare": {
     "Prices shown in": "US dollars ($), not converted",
     "What you pay for": "Credits: each model uses its own number per image or per seconds of video",
     "Free option": "Free: no monthly credits, limited models, no commercial use",
     "Cheapest paid plan": "Starter: $19/month for 270 credits",
     "Most on a public plan": "Ultra with 9,000 credits a month: $375/month",
-    "Yearly billing": "No regular discount; lower prices in the current Black Friday offer"
+    "Yearly billing": "Up to 43% off"
   },
   "faq": [
     [
       "How much does Higgsfield cost?",
-      "Free is $0 with no monthly credits. Starter is $19/month for 270 credits. Plus is $59/month for 1,200 credits and Ultra is $129/month for 3,000 credits, going up to $375/month for 9,000. During the current sale, yearly billing costs less; the offer prices change often."
+      "Free is $0 with no monthly credits. Starter is $19/month for 270 credits. Plus is $59/month for 1,200 credits and Ultra is $129/month for 3,000 credits, going up to $375/month for 9,000. Billed yearly, Plus is $45/month and Ultra $90/month (3,000 credits), $162 (6,000) or $220 (9,000)."
     ],
     [
       "How do Higgsfield credits work?",

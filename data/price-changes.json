@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-01",
+    "tool": "higgsfield",
+    "what": "After the Black Friday sale, yearly billing is $45/month for Plus and $90, $162 or $220 for Ultra (3,000, 6,000 or 9,000 credits); monthly prices are unchanged."
+  },
+  {
     "date": "2026-11-28",
     "tool": "elevenlabs-agents",
     "what": "Text messages went from $0.003 to $0.010 each."
