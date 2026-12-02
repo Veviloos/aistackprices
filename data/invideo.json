@@ -3,7 +3,7 @@
   "tool": "InVideo",
   "slug": "invideo-pricing",
   "source_url": "https://invideo.io/pricing/",
-  "checked": "2026-11-27",
+  "checked": "2026-12-02",
   "affiliate_url": "https://invideo.sjv.io/aistackprices",
   "unit_label": "Credits",
   "lede": "Every invideo AI plan, how many credits each seat gets, and the cheapest plan for the AI video and images you make each month.",
@@ -30,7 +30,7 @@
     {
       "name": "Plus",
       "monthly": 60,
-      "annual_per_month": 60,
+      "annual_per_month": 24,
       "rows": [
         ["Credits", "2,000/mo per seat"],
         ["Storage", "600 GB"]
@@ -47,7 +47,7 @@
     {
       "name": "Max",
       "monthly": 250,
-      "annual_per_month": 250,
+      "annual_per_month": 100,
       "rows": [
         ["Credits", "8,000/mo per seat, from 5,000 to 10,000"],
         ["Storage", "2,000 GB"]
@@ -64,24 +64,24 @@
   "tiers_title": "InVideo credits per seat",
   "tiers": [
     {"name": "Starter, 400 credits", "monthly": 20, "annual_per_month": 10, "credits": 400},
-    {"name": "Plus, 2,000 credits", "monthly": 60, "annual_per_month": 60, "credits": 2000},
-    {"name": "Max, 5,000 credits", "monthly": 150, "annual_per_month": 150, "credits": 5000},
-    {"name": "Max, 8,000 credits", "monthly": 250, "annual_per_month": 250, "credits": 8000},
-    {"name": "Max, 10,000 credits", "monthly": 300, "annual_per_month": 300, "credits": 10000}
+    {"name": "Plus, 2,000 credits", "monthly": 60, "annual_per_month": 24, "credits": 2000},
+    {"name": "Max, 5,000 credits", "monthly": 150, "annual_per_month": 60, "credits": 5000},
+    {"name": "Max, 8,000 credits", "monthly": 250, "annual_per_month": 100, "credits": 8000},
+    {"name": "Max, 10,000 credits", "monthly": 300, "annual_per_month": 120, "credits": 10000}
   ],
-  "after_plans": "All prices are per seat. Plus also comes with 5,000 credits at $150/month, the same price as Max with 5,000. Max on the card is for 8,000 credits a month; other credit options change the price, as in the table. Regular yearly billing costs the same as 12 monthly payments, except Starter at $10/month. Black Friday offers on invideo's page, billed yearly: Plus at $24/month with 2,000 credits ($288 a year) and Max at $60/month with 5,000 credits ($720 a year); the page shows a sale countdown and no end date. On monthly billing the first month of Max is $135, $220 or $265, then the regular price. invideo has no free plan on its pricing page. Team, Business and Enterprise plans are listed separately.",
+  "after_plans": "All prices are per seat. Plus also comes with 5,000 credits at $150/month, the same price as Max with 5,000. Max on the card is for 8,000 credits a month; other credit options change the price, as in the table. Yearly billing is 50% off on Starter and 60% off on Plus and Max. On monthly billing the first month of Max is $135, $220 or $265, then the regular price. invideo has no free plan on its pricing page. Team, Business and Enterprise plans are listed separately.",
   "compare": {
     "Prices shown in": "US dollars ($), not converted",
     "What you pay for": "Credits per seat: about 30 for a Seedance 2.0 Fast video, 2.5 for a Nano Banana Pro image",
     "Free option": "No free plan listed",
     "Cheapest paid plan": "Starter: $20/month, or $10/month billed yearly, for 400 credits",
     "Most on a public plan": "Max with 10,000 credits a month: $300/month",
-    "Yearly billing": "50% off on Starter; other plans cost the same as monthly, apart from limited offers"
+    "Yearly billing": "50% off on Starter, 60% off on Plus and Max"
   },
   "faq": [
     [
       "How much does InVideo cost?",
-      "Per seat: Starter is $20/month or $10/month billed yearly for 400 credits, Plus is $60/month for 2,000 credits, and Max is $250/month for 8,000 credits, from $150/month (5,000) to $300/month (10,000). invideo also runs limited yearly offers on Plus and Max."
+      "Per seat: Starter is $20/month or $10/month billed yearly for 400 credits, Plus is $60/month or $24/month billed yearly for 2,000 credits, and Max is $250/month or $100/month billed yearly for 8,000 credits, from $150 ($60 yearly) for 5,000 to $300 ($120 yearly) for 10,000."
     ],
     [
       "What is an InVideo credit?",
