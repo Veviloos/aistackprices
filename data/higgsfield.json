@@ -3,7 +3,7 @@
   "tool": "Higgsfield",
   "slug": "higgsfield-pricing",
   "source_url": "https://higgsfield.ai/pricing",
-  "checked": "2026-12-01",
+  "checked": "2026-12-04",
   "affiliate_url": "https://higgsfield.ai?fpr=aistackprices",
   "unit_label": "Credits",
   "lede": "Every Higgsfield plan for AI video and images, how many credits each one gives you, and the cheapest plan for what you generate each month.",
@@ -84,7 +84,7 @@
     {"name": "Ultra, 6,000 credits", "monthly": 250, "annual_per_month": 162, "credits": 6000},
     {"name": "Ultra, 9,000 credits", "monthly": 375, "annual_per_month": 220, "credits": 9000}
   ],
-  "after_plans": "Yearly billing saves 24% on Plus and 30% to 43% on Ultra. On monthly billing the first month of Ultra is $220 with 6,000 credits or $310 with 9,000, then the regular price in the table. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams are priced per seat: Team from $79 and Scale from $215 per seat a month, with Enterprise on request.",
+  "after_plans": "Yearly billing saves 24% on Plus and 30% to 43% on Ultra. Higgsfield is also running a time-limited sale right now (Plus $30 and Ultra $45 with 3,000 credits a month, billed yearly); sale prices change often, so check Higgsfield's page for today's offer. On monthly billing the first month of Ultra is $220 with 6,000 credits or $310 with 9,000, then the regular price in the table. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams are priced per seat: Team from $79 and Scale from $215 per seat a month, with Enterprise on request.",
   "compare": {
     "Prices shown in": "US dollars ($), not converted",
     "What you pay for": "Credits: each model uses its own number per image or per seconds of video",
