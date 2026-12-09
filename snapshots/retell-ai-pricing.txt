@@ -1,60 +1,40 @@
 Retell crosses $100M in revenue run rate.
-Most voice AI platforms require annual contracts before you write a single line of code. Retell starts at $0, pay only for what you use.
-Go live in minutes with $10 in free credits. Full platform access, no commitments. Just build, test, and pay as you scale.
 $0.07-$0.31
-$0.002+
-$0.150
-$0.080
-$0.055
-$0.015
-$0.000
-$15.00
-Price $0.07-$0.31/minute Custom Pricing
-Retell Voice Infra $0.055/minute
-Retell Platform Voices $0.015/minute
-Minimax Voices $0.015/minute
-Fish Voices $0.015/minute
-ElevenLabs Flash $0.040/minute
-$0.06/minute
-$0.10/minute
-$0.08/minute
-Cartesia Voices $0.015/minute
-OpenAI Voices $0.015/minute
-$0.015/minute
-$0.032/minute $0.064/minute
-$0.064/minute $0.128/minute
-$0.064/minute
-$0.035/minute
-$0.256/minute $0.512/minute
-$1.536/minute
-$0.384/minute
-$0.32/minute $0.64/minute
-$0.0032/minute $0.0064/minute
-$0.128/minute
-$0.0032/minute
-$0.16/minute
-$0.048/minute
+$0.21
+$0.105/min
+$0.134/min
+$0.198/min
+$115.50
+$0.105 per minute
+$0.20 per credit after that
+$0.055/min
++$0.02/min
+$0.0016+/min
+$0.0032+/min
+$0.0080+/min
+$0.070+/min
+$0.135/min
+$0.05/min
 $0.015/min
-+$0.005/minute
-+$0.005/dial
-+$0.10/outbound call
+$0.040+/min
+$8.00/month each
 +$0.005/min
 +$0.01/min
-First 100 minutes free $0.10/min
-$0.01/Msg
-Optional. Calls above your concurrency limit connect instead of being rejected +$0.10/min
-$0.01/AI msg
-$0.02/AI msg
-$0.011/AI msg
-$0.08/AI msg
-$0.10/AI msg
-$0.001/AI msg
-$0.04/AI msg
-$0.05/AI msg
-$0.015/AI msg
-No Charge for custom phone numbers $2.00/month
-No charge for custom telephony SMS $20.00/month
-Concurrency (Active Calls) Free for first 20 concurrency (active calls) $8.00/Concurrency/month
-Knowledge Base $80/month free value (10 KBs) $8.00/Knowledge Base/month (prorated)
-Verified Phone Number $10.00/Phone number/month
+$0.06/min
+$2.00/month
+$5.00/month
+$10.00/month
++$0.10/outbound call
+$25.00/month each
+$0.01/msg
+$20.00/month
++$0.005/dial
+$0.015/inference
+$0.005/update
+$0.005/merge
+$10 of credits
+$0.10/min
+$45.00 one time
+$4.00 one time
+$15.00 one time
 Every account includes 20 concurrent calls for free. Need more? Additional capacity is $8 per concurrent call per month. Add or remove anytime as your volume changes. Enterprise plans offer custom concurrency starting at 50+ calls.
