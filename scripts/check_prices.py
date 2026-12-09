@@ -3,7 +3,7 @@ dollar or euro sign with the last saved snapshot, and when they change opens a G
 review. It never edits data/*.json: prices on the site change only after someone approves.
 
 Snapshots live in snapshots/<tool>.txt. First run only saves them.
-Env: GROQ_API_KEY (optional, adds a plain-language summary), GITHUB_ACTIONS + GH_TOKEN (to open issues).
+Env: ANTHROPIC_API_KEY (optional: Claude filters out wording-only changes; without it every change opens an issue), GITHUB_ACTIONS + GH_TOKEN (to open issues).
 """
 import difflib
 import json
@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).parent.parent
 SNAP = ROOT / "snapshots"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
-GROQ_MODEL = "openai/gpt-oss-20b"
+CLAUDE_MODEL = "claude-sonnet-5-5"
 # body.innerText skips shadow DOM; Make renders its plans in <code-island> shadow roots, so add their text after the body's.
 # shortcut: only shadow roots attached to light-DOM elements, nested ones are skipped; walk them recursively if a page needs it.
 PAGE_TEXT_JS = """() => [document.body, ...[...document.querySelectorAll('*')].filter(e => e.shadowRoot)
@@ -42,23 +42,33 @@ def diff(old, new):
     return [l for l in difflib.unified_diff(old, new, lineterm="", n=0) if l[:1] in "+-" and l[:3] not in ("+++", "---")]
 
 
-def groq_summary(tool, changes, data):
-    key = os.environ.get("GROQ_API_KEY")
+def claude_check(tool, changes, data):
+    """Asks Claude whether the changed lines change a price or limit our site shows.
+    Returns (is_price_change, summary). Fail-safe: no key, an error or an unclear answer counts as a price change."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
-        return ""
-    prompt = (f"These lines changed on {tool}'s official pricing page ('-' removed, '+' added):\n" + "\n".join(changes) +
-              f"\n\nOur site currently shows this data:\n{json.dumps(data.get('plans') or data.get('components'), indent=1)[:4000]}"
-              "\n\nIn at most 6 short bullet points: which prices or limits changed, and which values in our data "
-              "would need updating. Quote numbers exactly from the lines above. If the change is not about prices, say so.")
+        return True, ""
+    prompt = (f"These lines changed on {tool}'s official pricing page since yesterday ('-' removed, '+' added):\n"
+              + "\n".join(changes)[:6000] +
+              f"\n\nOur site shows this data for {tool} (US prices, in the currency of the US page):\n"
+              + json.dumps(data, indent=1)[:12000] +
+              "\n\nDecide whether any price, plan, credit amount or limit that our data shows is now different on the page. "
+              "Not a price change: wording, banners, layout, reordering, '$29' vs '$29.00', or lines in euro (€) when our data "
+              "uses dollars (the checker sometimes gets the EU page). A new or ended time-limited offer IS a change. "
+              "If unsure, answer true. Reply with only JSON: "
+              '{"price_change": true or false, "summary": "at most 4 short lines, numbers quoted exactly"}')
     req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps({"model": GROQ_MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0}).encode(),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        "https://api.anthropic.com/v1/messages",
+        data=json.dumps({"model": CLAUDE_MODEL, "max_tokens": 600, "temperature": 0,
+                         "messages": [{"role": "user", "content": prompt}]}).encode(),
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)["choices"][0]["message"]["content"].strip()
-    except Exception as exc:  # the summary is a convenience; the raw diff is still reported
-        return f"(Groq summary unavailable: {exc})"
+        with urllib.request.urlopen(req, timeout=90) as r:
+            text = json.load(r)["content"][0]["text"]
+        answer = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+        return answer.get("price_change") is not False, str(answer.get("summary", "")).strip()
+    except Exception as exc:  # never let a failed check hide a change
+        return True, f"(Claude check unavailable: {exc})"
 
 
 def open_issue(title, body):
@@ -109,13 +119,16 @@ def main():
             if snap.exists():
                 changes = diff(snap.read_text().splitlines(), lines)
                 if changes:
-                    changed += 1
-                    summary = groq_summary(d["tool"], changes, d)
-                    body = (f"The pricing page {d['source_url']} changed since the last check.\n\n"
-                            + (f"**Summary (Groq, check before trusting):**\n{summary}\n\n" if summary else "")
-                            + "**Changed lines:**\n```diff\n" + "\n".join(changes)[:6000] + "\n```\n\n"
-                            f"Update data/{f.name} only after checking the page yourself.")
-                    open_issue(f"{d['tool']} pricing page changed", body)
+                    is_change, summary = claude_check(d["tool"], changes, d)
+                    if not is_change:
+                        print(f"{d['tool']}: page text changed, Claude found no price change: {summary}")
+                    else:
+                        changed += 1
+                        body = (f"The pricing page {d['source_url']} changed since the last check.\n\n"
+                                + (f"**Claude's reading (check before trusting):**\n{summary}\n\n" if summary else "")
+                                + "**Changed lines:**\n```diff\n" + "\n".join(changes)[:6000] + "\n```\n\n"
+                                f"Update data/{f.name} only after checking the page yourself.")
+                        open_issue(f"{d['tool']} pricing page changed", body)
             snap.write_text("\n".join(lines) + "\n")
             print(f"{d['tool']}: {len(lines)} price lines")
         browser.close()
