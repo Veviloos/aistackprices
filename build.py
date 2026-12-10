@@ -117,7 +117,7 @@ def page(title, desc, path, body, schema=None):
     CSS_V = CHROME["css_v"]  # changes whenever site.css changes, so browsers drop their cached copy
     ld = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
     return f"""<!doctype html>
-<html lang="en" class="bg-[#090A0F]"><head><meta charset="utf-8">
+<html lang="en" class="bg-[#090A0F]"><head><meta charset="utf-8"><meta name='impact-site-verification' value='ed046205-69f1-43e8-9d53-db9f655c274a'>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
