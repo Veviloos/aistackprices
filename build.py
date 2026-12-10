@@ -242,6 +242,13 @@ def compare_btn(d):
             f'hover:border-indigo-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400">Compare {e(label)}</a>')
 
 
+def related_links(d):
+    """Small text links under the compare button: other comparisons with this tool, and, when this tool has no
+    affiliate link, the pricing pages of tools in its category that do (set in main)."""
+    return "".join(f'''
+ <p class="mt-2 text-center text-sm"><a class="{LINK}" href="/{slug}/">{e(label)}</a></p>''' for slug, label in d.get("related", []))
+
+
 def faq_block(faq):
     """FAQ section plus its FAQPage JSON-LD."""
     items = "".join(f"""<details class="group rounded-xl border border-slate-800 bg-slate-900/60 px-5 py-4 backdrop-blur-md">
@@ -350,7 +357,7 @@ def credits_page(d):
  {plans_top}
  <div class="mt-10 flex flex-wrap justify-center gap-5 {cols}">{cards}</div>{tiers}
  <p class="mx-auto mt-6 max-w-3xl text-center text-sm text-slate-500">{e(d["after_plans"])}</p>
- <div class="text-center">{compare_btn(d)}</div>{f'''
+ <div class="text-center">{compare_btn(d)}</div>{related_links(d)}{f'''
  <p class="mt-6 text-center text-sm"><a class="{LINK}" href="/{d["per_minute"]["slug"]}/">{tool} cost per minute on every plan</a></p>''' if "per_minute" in d else ""}{f'''
  <p class="mt-2 text-center text-sm"><a class="{LINK}" href="/{d["free_page"]["slug"]}/">Is {tool} free?</a></p>''' if "free_page" in d else ""}{"".join(f'''
  <p class="mt-2 text-center text-sm"><a class="{LINK}" href="/{ap["slug"]}/">{e(ap["link"])}</a></p>''' for ap in d.get("answer_pages", []))}
@@ -437,7 +444,7 @@ def usage_page(d):
  <h2 id="plans-h" class="{H2}">{tool} plans</h2>
  <div class="mx-auto mt-10 flex {"max-w-4xl" if n < 4 else ""} flex-wrap justify-center gap-5 {widths}">{cards}</div>
  <p class="mx-auto mt-6 max-w-3xl text-center text-sm text-slate-500">{e(d["after_plans"])}</p>
- <div class="text-center">{compare_btn(d)}</div>{f'''
+ <div class="text-center">{compare_btn(d)}</div>{related_links(d)}{f'''
  <p class="mt-6 text-center text-sm"><a class="{LINK}" href="/{d["free_page"]["slug"]}/">Is {tool} free?</a></p>''' if "free_page" in d else ""}
 </section>
 
@@ -997,6 +1004,12 @@ def main():
     for c in sorted(pairs, key=lambda c: -len(c["tools"])):  # each tool page links to its widest comparison
         for k in c["tools"]:
             tools[k].setdefault("compare_with", (c["slug"], " vs ".join(tools[x]["tool"] for x in c["tools"])))
+    for k, d in tools.items():
+        d["related"] = [(c["slug"], "Compare " + " vs ".join(tools[x]["tool"] for x in c["tools"])) for c in pairs
+                        if k in c["tools"] and c["slug"] != d["compare_with"][0]] if d.get("compare_with") else []
+        if not d.get("affiliate_url"):  # visitors who came for a tool we can't link to: show the in-category tools we can
+            peers = next((ks for _, _, _, ks, _ in CATEGORIES if k in ks), [])
+            d["related"] += [(tools[x]["slug"], f"{tools[x]['tool']} pricing") for x in peers if x != k and tools[x].get("affiliate_url")]
     for d in tools.values():
         out[f"/{d['slug']}/"] = ((credits_page if d["kind"] == "credits" else usage_page)(d), d["checked"])
         if "per_minute" in d:
