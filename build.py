@@ -978,7 +978,7 @@ def main():
     out = {}  # url path -> (html, lastmod)
     tools = {}
     for f in sorted((ROOT / "data").glob("*.json")):
-        if f.stem in ("compare", "price-changes"):
+        if f.stem in ("compare", "price-changes", "x-posts"):
             continue
         d = json.loads(f.read_text())
         self_check(d)
@@ -1024,7 +1024,14 @@ def main():
     urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{m}</lastmod></url>" for p, (_, m) in sorted(out.items()))
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /social/\n\nSitemap: {SITE}/sitemap.xml\n")
+    # Queue of ready X posts that the posting assistant (Sunny) reads and publishes by hand; not linked from the site.
+    posts = json.loads((ROOT / "data" / "x-posts.json").read_text())
+    for x in posts:  # X counts any link as 23 characters; the post is text, a space, then the link
+        assert len(x["text"]) + 1 + 23 <= 280 and x["url"].startswith(SITE), x["id"]
+    assert len({x["id"] for x in posts}) == len(posts)
+    (DIST / "social").mkdir(exist_ok=True)
+    (DIST / "social" / "x.json").write_text(json.dumps(sorted(posts, key=lambda x: x["date"], reverse=True), indent=1, ensure_ascii=False))
     # llms.txt: plain index of every page for AI search tools (llmstxt.org format)
     meta = lambda doc, name: html.unescape(re.search(rf'<{name}>(.*?)</{name.split()[0]}>' if name == "title" else r'name="description" content="(.*?)"', doc).group(1))
     lines = "".join(f"- [{meta(doc, 'title')}]({SITE}{p}): {meta(doc, 'description')} Checked {m}.\n" for p, (doc, m) in sorted(out.items()))
