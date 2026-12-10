@@ -1005,8 +1005,7 @@ def main():
         for k in c["tools"]:
             tools[k].setdefault("compare_with", (c["slug"], " vs ".join(tools[x]["tool"] for x in c["tools"])))
     for k, d in tools.items():
-        d["related"] = [(c["slug"], " vs ".join(tools[x]["tool"] for x in c["tools"])) for c in pairs
-                        if k in c["tools"] and c["slug"] != d["compare_with"][0]] if d.get("compare_with") else []
+        d["related"] = []  # one comparison per tool page (the compare button); no second compare link
         if not d.get("affiliate_url"):  # visitors who came for a tool we can't link to: show the in-category tools we can
             peers = next((ks for _, _, _, ks, _ in CATEGORIES if k in ks), [])
             d["related"] += [(tools[x]["slug"], f"{tools[x]['tool']} pricing") for x in peers if x != k and tools[x].get("affiliate_url")]
