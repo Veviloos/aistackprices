@@ -172,6 +172,8 @@ def plan_card(p, link, monthly_only=False, cur="$"):
         a = p["annual_per_month"]
         # A yearly price with cents is the vendor's rounded share of the yearly bill, so x12 would not be the real total.
         yr = f"billed yearly, {cur}{a * 12:,}/year" if a == int(a) else "billed yearly"
+        if "annual_alt" in p:  # the vendor is A/B testing two yearly prices; show both, the page notes say why
+            yr = f"billed yearly; some visitors see {cur}{money(p['annual_alt'])}/month"
         price = (f'<p class="mt-4 flex items-baseline gap-1"><span class="text-4xl font-semibold tracking-tight text-white tabular-nums" '
                  f'data-annual="{money(a)}" data-monthly="{money(p["monthly"])}">{cur}{money(a)}</span>'
                  f'<span class="text-sm text-slate-400">/month</span></p>'
@@ -522,7 +524,7 @@ CATEGORIES = [
     ("ai-voices", "AI voices", "Text to speech for voiceovers and apps. Compare credits and characters per plan, and what your monthly audio costs.",
      ["elevenlabs", "speechify"], "elevenlabs-vs-speechify"),
     ("ai-video", "AI video", "AI avatar videos, short clips cut from long videos and AI-generated video. Compare credits per plan and what a month of video costs.",
-     ["synthesia", "opusclip", "higgsfield", "invideo", "descript"], "synthesia-vs-opusclip-vs-higgsfield"),
+     ["synthesia", "opusclip", "higgsfield", "invideo", "descript", "veed"], "synthesia-vs-opusclip-vs-higgsfield"),
     ("ai-presentations", "AI presentations", "AI-made slide decks, docs and simple websites. Compare credits per plan and what a year of creating costs.",
      ["gamma"], None),
 ]

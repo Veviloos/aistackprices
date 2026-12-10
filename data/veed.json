@@ -1,0 +1,79 @@
+{
+  "kind": "credits",
+  "tool": "VEED",
+  "slug": "veed-pricing",
+  "source_url": "https://www.veed.io/pricing",
+  "checked": "2026-12-10",
+  "affiliate_url": "https://veed.cello.so/wPN6cihvHYS",
+  "unit_label": "AI credits",
+  "lede": "Every VEED plan, how many AI credits each one gives you, and the cheapest plan for the AI video you make each month.",
+  "calc_label": "VEED AI credits you use each month",
+  "calc_note": "The calculator counts AI credits per month: 500 on Creator and 1,500 on Pro on monthly billing. On yearly billing VEED gives the year's credits up front (6,000 on Creator; 18,000 on Pro, or 30,000 for some visitors while VEED tests two price sets). Credits do not carry over to the next billing period.",
+  "yearly_label": "Yearly",
+  "plans": [
+    {
+      "name": "Creator",
+      "monthly": 25,
+      "annual_per_month": 12,
+      "annual_alt": 13,
+      "credits": 500,
+      "rows": [
+        ["AI credits", "500/mo, or 6,000/year"],
+        ["Storage", "5 GB"]
+      ],
+      "features": [
+        "1080p HD exports without VEED logo",
+        "10h subtitles, 20h clips from long videos a month",
+        "AI talking video up to 12 min",
+        "1 Brand Kit, 1 voice clone",
+        "One-click AI fixes: clean audio, trim silences, eye contact, background removal",
+        "Premium stock footage and music"
+      ]
+    },
+    {
+      "name": "Pro",
+      "monthly": 45,
+      "annual_per_month": 22,
+      "annual_alt": 23,
+      "credits": 1500,
+      "popular": true,
+      "rows": [
+        ["AI credits", "1,500/mo, or 18,000/year (30,000 for some visitors)"],
+        ["Storage", "50 GB"]
+      ],
+      "features": [
+        "Everything in Creator",
+        "Unlimited subtitles and clips from long videos",
+        "4K Ultra HD exports",
+        "Brand kits, voice clone"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "price": "Custom",
+      "price_note": "custom limits and pricing",
+      "cta": "Talk to VEED",
+      "features": [
+        "Custom limits and templates",
+        "User and privacy controls, reviews",
+        "Dedicated support",
+        "Analytics"
+      ]
+    }
+  ],
+  "after_plans": "Why two yearly prices: VEED is currently testing two price sets on its pricing page, so different visitors see different yearly prices. Most of our checks show Creator at $12 and Pro at $22 a month billed yearly (Pro with 18,000 credits a year); the rest show Creator at $13 and Pro at $23 (Pro with 30,000 credits a year). Monthly billing is the same for everyone: Creator $25 and Pro $45 a month. Prices are per user: each editor in a workspace is charged. Paid plans include unlimited subtitles up to a fair use limit of 50 hours a month. You can start for free; a free trial of paid plans is only for Enterprise teams of 3 or more.",
+  "compare": {
+    "Prices shown in": "US dollars ($), not converted",
+    "What you pay for": "A plan per user, with AI credits for AI generations",
+    "Free option": "Start for free",
+    "Cheapest paid plan": "Creator: $25/month, or $12/month billed yearly ($13 for some visitors)",
+    "Most on a public plan": "Pro: $45/month, or $22/month billed yearly ($23 for some visitors)",
+    "Yearly billing": "Up to 51% off (50% for some visitors)"
+  },
+  "faq": [
+    ["How much does VEED cost?", "Creator is $25/month and Pro $45/month per user on monthly billing. Billed yearly, Creator is $12/month and Pro $22/month for most visitors; VEED is testing a second price set, where some visitors see $13 and $23. Enterprise is custom."],
+    ["Why does VEED show me a different price?", "VEED is running a price test on its pricing page: some visitors see one set of yearly prices and credits, others see another. Monthly prices are the same for everyone. We show both and will keep one when VEED ends the test."],
+    ["How do VEED AI credits work?", "Each plan includes AI credits each month or year for AI generations. The allowance refreshes when your subscription renews and unused credits do not carry over. You can move to a higher credit allowance on your plan if you need more."],
+    ["Is VEED charged per user?", "Yes. Plans are per seat: the plan price is multiplied by the number of editors in your workspace."]
+  ]
+}
