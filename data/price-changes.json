@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-10",
+    "tool": "retell",
+    "what": "New pricing page. The Concurrency Burst add-on and the $1.536-a-minute GPT 6.2 Astra model are gone; Retell's default estimate is now $0.105 a minute (Tell-1 model, Retell voice). The $0.07 to $0.31 range is unchanged."
+  },
+  {
     "date": "2026-12-02",
     "tool": "invideo",
     "what": "After Black Friday, yearly billing stays 60% off on Plus and Max: Plus $24/month, Max $60, $100 or $120 a month (5,000, 8,000 or 10,000 credits). Monthly prices are unchanged."
