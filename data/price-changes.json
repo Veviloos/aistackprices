@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-11",
+    "tool": "higgsfield",
+    "what": "Lower yearly prices: Plus $35/month (was $45) and Ultra $59, $110 or $150/month for 3,000, 6,000 or 9,000 credits (was $90, $162, $220). Monthly prices unchanged; the first month of Ultra is now $89, $160 or $229. The earlier time-limited sale has ended."
+  },
+  {
     "date": "2026-12-10",
     "tool": "retell",
     "what": "New pricing page. The Concurrency Burst add-on and the $1.536-a-minute GPT 6.2 Astra model are gone; Retell's default estimate is now $0.105 a minute (Tell-1 model, Retell voice). The $0.07 to $0.31 range is unchanged."

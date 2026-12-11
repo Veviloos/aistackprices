@@ -59,7 +59,7 @@ def claude_check(tool, changes, data):
               '{"price_change": true or false, "summary": "at most 4 short lines, numbers quoted exactly"}')
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages",
-        data=json.dumps({"model": CLAUDE_MODEL, "max_tokens": 600, "temperature": 0,
+        data=json.dumps({"model": CLAUDE_MODEL, "max_tokens": 600,
                          "messages": [{"role": "user", "content": prompt}]}).encode(),
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
@@ -67,6 +67,8 @@ def claude_check(tool, changes, data):
             text = json.load(r)["content"][0]["text"]
         answer = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
         return answer.get("price_change") is not False, str(answer.get("summary", "")).strip()
+    except urllib.error.HTTPError as exc:  # keep the API's reason (e.g. unknown model) so the issue shows it
+        return True, f"(Claude check unavailable: {exc.code} {exc.read().decode(errors='replace')[:300]})"
     except Exception as exc:  # never let a failed check hide a change
         return True, f"(Claude check unavailable: {exc})"
 
