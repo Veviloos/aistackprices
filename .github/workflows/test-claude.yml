@@ -1,0 +1,26 @@
+name: Test Claude check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.63.0  # check_prices imports it; the test makes no browser calls
+      # one real call with a wording-only change: expect price_change false and no "unavailable"
+      - run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          from check_prices import claude_check
+          r = claude_check("Speechify", ["-$29", "+$29.00"], {"plans": [{"name": "Premium", "monthly": 29}]})
+          print(r)
+          assert "unavailable" not in r[1], r
+          PY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
