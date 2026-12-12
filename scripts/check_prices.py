@@ -64,7 +64,7 @@ def claude_check(tool, changes, data):
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
-            text = json.load(r)["content"][0]["text"]
+            text = next(b["text"] for b in json.load(r)["content"] if b.get("type") == "text")  # skip thinking blocks
         answer = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
         return answer.get("price_change") is not False, str(answer.get("summary", "")).strip()
     except urllib.error.HTTPError as exc:  # keep the API's reason (e.g. unknown model) so the issue shows it
