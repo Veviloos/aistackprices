@@ -9,6 +9,7 @@ $0.105 per minute
 $0.20 per credit after that
 $0.055/min
 +$0.02/min
+$0.035/min
 $0.0016+/min
 $0.0032+/min
 $0.0080+/min
