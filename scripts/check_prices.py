@@ -59,13 +59,17 @@ def claude_check(tool, changes, data):
               '{"price_change": true or false, "summary": "at most 4 short lines, numbers quoted exactly"}')
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages",
-        data=json.dumps({"model": CLAUDE_MODEL, "max_tokens": 600,
+        data=json.dumps({"model": CLAUDE_MODEL, "max_tokens": 2000,
                          "messages": [{"role": "user", "content": prompt}]}).encode(),
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
-            text = next(b["text"] for b in json.load(r)["content"] if b.get("type") == "text")  # skip thinking blocks
-        answer = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+            resp = json.load(r)
+        text = "".join(b["text"] for b in resp["content"] if b.get("type") == "text")  # skip thinking blocks
+        m = re.search(r"\{.*\}", text, re.S)
+        if not m:  # show what came back, so a bad answer can be fixed instead of guessed
+            return True, f"(Claude check unavailable: no JSON, stop_reason={resp.get('stop_reason')}: {text[:300]!r})"
+        answer = json.loads(m.group(0))
         return answer.get("price_change") is not False, str(answer.get("summary", "")).strip()
     except urllib.error.HTTPError as exc:  # keep the API's reason (e.g. unknown model) so the issue shows it
         return True, f"(Claude check unavailable: {exc.code} {exc.read().decode(errors='replace')[:300]})"

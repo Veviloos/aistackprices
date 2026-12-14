@@ -21,6 +21,10 @@ jobs:
           r = claude_check("Speechify", ["-$29", "+$29.00"], {"plans": [{"name": "Premium", "monthly": 29}]})
           print(r)
           assert "unavailable" not in r[1], r
+          import json  # real-size case: the 13-14/12 failures came with the full data file
+          r = claude_check("Retell AI", ["-$0.21", "+$0.105", "-$115.50", "+$57.75"], json.load(open("data/retell.json")))
+          print(r)
+          assert "unavailable" not in r[1], r
           PY
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
