@@ -3,15 +3,15 @@
   "tool": "Retell AI",
   "slug": "retell-ai-pricing",
   "source_url": "https://www.retellai.com/pricing",
-  "checked": "2026-12-10",
+  "checked": "2026-12-16",
   "affiliate_url": "",
   "lede": "What Retell AI voice agents cost per minute, what makes up that price, and your monthly bill for your call volume.",
   "per_min_low": 0.07,
-  "per_min_high": 0.31,
+  "per_min_high": 0.44,
   "per_min_typical": 0.105,
   "typical_label": "Retell's own default setup",
   "fees": [],
-  "calc_note": "The range is Retell's published $0.07 to $0.31 per minute. Your exact rate depends on the AI model, voice and add-ons you choose: the most expensive models and voices in Retell's own price list can take a minute above $0.31. Phone call rates are extra unless you bring your own telephony.",
+  "calc_note": "The range is Retell's published $0.07 to $0.44 per minute. Your exact rate depends on the AI model, voice and add-ons you choose: the most expensive models and voices in Retell's own price list can take a minute above the top of that range. Phone call rates are extra unless you bring your own telephony.",
   "components_title": "What goes into Retell's per-minute price",
   "components": [
     [
@@ -45,7 +45,7 @@
   ],
   "compare": {
     "Pricing model": "Pay as you go, per minute",
-    "Price per minute": "$0.07 to $0.31",
+    "Price per minute": "$0.07 to $0.44",
     "Free credits": "$10",
     "Monthly platform fee": "None on pay as you go",
     "Concurrent calls included": "20",
@@ -54,7 +54,7 @@
   "faq": [
     [
       "How much does Retell AI cost?",
-      "Retell AI is pay as you go: $0.07 to $0.31 per minute for voice agents, with no monthly fee. Its default setup in Retell's own estimator comes to $0.105 per minute."
+      "Retell AI is pay as you go: $0.07 to $0.44 per minute for voice agents, with no monthly fee. Its default setup in Retell's own estimator comes to $0.105 per minute."
     ],
     [
       "Is Retell AI free?",
@@ -72,7 +72,7 @@
   "plans": [
     {
       "name": "Pay as you go",
-      "price": "$0.07 to $0.31/min",
+      "price": "$0.07 to $0.44/min",
       "price_note": "$10 in free credits to start, no monthly fee",
       "features": [
         "Full platform access",
