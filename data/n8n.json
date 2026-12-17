@@ -3,7 +3,7 @@
   "tool": "n8n",
   "slug": "n8n-pricing",
   "source_url": "https://n8n.io/pricing/",
-  "checked": "2026-11-16",
+  "checked": "2026-12-17",
   "affiliate_url": "",
   "currency": "$",
   "unit_label": "Executions",
@@ -27,7 +27,7 @@
       "credits": 10000,
       "popular": true,
       "rows": [["Executions", "10,000/mo, or 50,000"], ["Concurrent executions", "Up to 50"], ["Shared projects", "3"]],
-      "features": ["Everything in Starter", "Hosted by n8n", "7 days of insights", "Up to 9,600 Assistant credits/month", "Admin roles", "Metric-based evaluations", "Global Variables"]
+      "features": ["Everything in Starter", "Hosted by n8n", "7 days of insights", "Up to 9,600 Assistant credits/month", "Admin roles", "Metric-based evaluations", "Workflow history"]
     },
     {
       "name": "Business",
