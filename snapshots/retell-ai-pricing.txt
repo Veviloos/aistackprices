@@ -3,21 +3,63 @@ $0.07-$0.44
 $0.105
 $0.105/min
 $0.134/min
-$0.198/min
+$0.326/min
 $57.75
 $0.105 per minute
-$0.20 per credit after that
 $0.055/min
 +$0.02/min
 $0.035/min
 $0.0016+/min
+$0.064/min, $0.0208/msg chat
+$0.128/min
+$0.160/min, $0.05/msg chat
+$0.320/min
+$0.080/min, $0.025/msg chat
+$0.160/min
+$0.064/min, $0.02/msg chat
+$0.384/min
+$0.032/min, $0.01/msg chat
+$0.064/min
+$0.320/min, $0.1/msg chat
+$0.640/min
+$0.0032/min, $0.001/msg chat
+$0.0064/min
+$0.128/min, $0.04/msg chat
+$0.256/min
+$0.0064/min, $0.002/msg chat
+$0.013/min
+$0.024/min, $0.0075/msg chat
+$0.048/min
+$0.056/min, $0.0175/msg chat
+$0.112/min
+$0.040/min, $0.0125/msg chat
+$0.080/min
+$0.0080/min, $0.0025/msg chat
+$0.016/min
+$0.0016/min, $0.0005/msg chat
+$0.045/min, $0.015/msg chat
+$0.068/min
+$0.013/min, $0.004/msg chat
+$0.019/min
+$0.0048/min
 $0.0032+/min
+$0.080/min, $0.03/msg chat
+$0.025/min, $0.007/msg chat
 $0.0080+/min
+$0.048/min, $0.015/msg chat
+$0.0096/min, $0.003/msg chat
+$0.016/min, $0.005/msg chat
 $0.070+/min
+$0.380/min
+$0.070/min
+$0.345/min
 $0.135/min
 $0.05/min
 $0.015/min
 $0.040+/min
+$0.040/min
+$0.060/min
+$0.100/min
 $8.00/month each
 +$0.005/min
 +$0.01/min
@@ -38,4 +80,9 @@ $0.10/min
 $45.00 one time
 $4.00 one time
 $15.00 one time
+$0.20 per credit after that
 Every account includes 20 concurrent calls for free. Need more? Additional capacity is $8 per concurrent call per month. Add or remove anytime as your volume changes. Enterprise plans offer custom concurrency starting at 50+ calls.
+Retell AI voice agents cost $0.07 to $0.44 per minute, depending on the models, voice, and add-ons you choose. Chat agents start at $0.002 per message. You pay only for what you use, and new accounts get $10 in free credits. Enterprise pricing is custom.
+At 2,000 minutes a month, a voice agent on Tell-1 with a Retell voice and your own telephony costs $0.105 per minute, or $210 a month. The same setup on GPT 6.2 Sol costs $0.134 per minute, or $268 a month, and $298 a month with a Retell US phone line. A speech to speech agent on GPT Realtime 2.1 costs $0.435 per minute, or $870 a month.
+A standard Retell phone number costs $2 per month, and a US toll free number costs $5 per month. There is no Retell number fee when you bring your own numbers through SIP trunking or custom telephony.
+Yes. New accounts get $10 in free credits at signup, with full platform access and no contract. Add a payment method when you are ready to keep calling, purchase phone numbers, or scale up.
