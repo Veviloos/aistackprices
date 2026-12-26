@@ -3,7 +3,7 @@
   "tool": "Higgsfield",
   "slug": "higgsfield-pricing",
   "source_url": "https://higgsfield.ai/pricing",
-  "checked": "2026-12-15",
+  "checked": "2026-12-26",
   "affiliate_url": "https://higgsfield.ai?fpr=aistackprices",
   "unit_label": "Credits",
   "lede": "Every Higgsfield plan for AI video and images, how many credits each one gives you, and the cheapest plan for what you generate each month.",
@@ -84,7 +84,7 @@
     {"name": "Ultra, 6,000 credits", "monthly": 250, "annual_per_month": 110, "credits": 6000},
     {"name": "Ultra, 9,000 credits", "monthly": 375, "annual_per_month": 150, "credits": 9000}
   ],
-  "after_plans": "Yearly billing saves 41% on Plus and 55% to 60% on Ultra. Higgsfield is also running a special offer right now (Plus $30 and Ultra $45 with 3,000 credits a month, billed yearly, with lower first-month prices on monthly billing); offer prices change often, so check Higgsfield's page for today's offer. On monthly billing the first month of Ultra is $89 with 3,000 credits, $160 with 6,000 or $229 with 9,000, then the regular price in the table. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams (Team and Scale) are priced per seat, with Enterprise on request.",
+  "after_plans": "Yearly billing saves 41% on Plus and 55% to 60% on Ultra. Higgsfield is also running a Christmas sale right now, until about 28 December 2026 by the countdown on its page (Plus $30 and Ultra $45 with 3,000 credits a month, billed yearly, with lower first-month prices on monthly billing, plus a sale-only Christmas plan at $300 a month billed yearly, shown as down from $850, with 20,000 credits a month); offer prices change often, so check Higgsfield's page for today's offer. On monthly billing the first month of Ultra is $89 with 3,000 credits, $160 with 6,000 or $229 with 9,000, then the regular price in the table. Ultra on the card is for 3,000 credits a month. Prices exclude VAT and local taxes. Business plans for teams (Team and Scale) are priced per seat, with Enterprise on request.",
   "compare": {
     "Prices shown in": "US dollars ($), not converted",
     "What you pay for": "Credits: each model uses its own number per image or per seconds of video",
