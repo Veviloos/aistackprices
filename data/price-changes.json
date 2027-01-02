@@ -1,4 +1,5 @@
 [
+  {"date": "2027-01-02", "tool": "higgsfield", "what": "The New Year sale ended and yearly prices went up: Plus $45/month (was $35) and Ultra $90, $162 or $220/month for 3,000, 6,000 or 9,000 credits (was $59, $110, $150). Monthly prices unchanged; the first month of Ultra is now $220 with 6,000 credits or $310 with 9,000, with no first-month discount at 3,000."},
   {"date": "2026-12-20", "tool": "invideo", "what": "The Christmas sale ended, and Max is now 50% off on yearly billing like the other plans: $75, $125 or $150 a month with 5,000, 8,000 or 10,000 credits (was $150, $250 or $300)."},
   {"date": "2026-12-16", "tool": "retell", "what": "Retell's published range for voice agents is now $0.07 to $0.44 a minute (was $0.07 to $0.31). The default estimate stays $0.105 a minute."},
   {"date": "2026-12-16", "tool": "invideo", "what": "Max with 5,000 credits now costs $150/month on yearly billing too (was $75), apart from a Christmas sale until 17 December ($37/month for the first year)."},
